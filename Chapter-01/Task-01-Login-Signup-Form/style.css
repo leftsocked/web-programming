@@ -1,0 +1,18 @@
+body {
+    
+    background-color: bisque;
+    font-family: sans-serif;
+    
+}
+
+
+.signup {
+    
+    background-color: rgb(36, 166, 144);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) ;
+    
+}
+
