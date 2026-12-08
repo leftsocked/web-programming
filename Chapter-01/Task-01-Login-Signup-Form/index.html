@@ -3,11 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Log in to your account.">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <form>
-        <label></label>
-    </form>
+    <main> 
+        <section class="auth-card">
+        <h1>Log in to your account</h1>
+
+        <div class="form-field">
+        <form action="#" method="post">
+                <label for="login-email">Email or username</label>
+                <input type="text" id="login-email" name="login" placeholder="you@example.com" autocomplete="username" required>
+            
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="submit">Log in</button>
+            </form>
+        </div>
+        </section>
+        <p class="auth-switch"> New User? <a href="signup.html">Sign up</a></p>
+    </main>
 </body>
 </html>
