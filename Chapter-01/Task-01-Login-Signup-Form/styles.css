@@ -49,6 +49,7 @@ input {
     border-radius: 8px;
     background: #ffffff;
     color: #5C5852;
+    font: inherit;
 }
 
 input:focus {
@@ -64,9 +65,10 @@ button {
     border-radius: 8px;
     background: #134E4A;
     color: #ffffff;
+    font: inherit;
     font-weight: 700;
     cursor: pointer;
-    transition: background 160ms ease;
+    transition: background 160ms ease, transform 160ms ease;
 }
 
 button:hover {
