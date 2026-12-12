@@ -4,10 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <!-- stylesheet linked -->
+    <link href="./styles.css" rel="stylesheet">
+    <!-- title: Frontend -->
+    <title>Frontend</title>
 </head>
 
 <body>
+    <!-- header section -->
+    <header>
+        <!-- brand header here -->
+        <nav>
+            <a class="brand" href="#">Digital</a>
+
+            <div class="nav-right">
+                <!-- navigation links here -->
+                <a href="#">Home</a>
+                <a href="#">About us</a>
+                <a href="#">Blog</a>
+                <a href="#">Pricing</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- main section: added a class for overall section -->
+    <main class="page-content">
+        <!-- main heading here shown in the left panel -->
+        <section class="login-panel">
+            <h1 id="login-title">
+                Artificial Intelligence Driving Results For The Travel Industry
+            </h1>
+            <p id="welcome-text">
+                Welcome back! Please login to your account.
+            </p>
+
+            <div class="form-section">
+                <p id="form-section-title">
+                    Email section
+                </p>
+
+                <form>
+                    <div class="form-field">
+
+                        <label for="email">Email Address</label>
+                        <input id="email" name="email" type="email" placeholder="hakeem@digital.com">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="*******************">
+                    </div>
+
+                    <!-- form buttons for additional feature -->
+                    <div class="form-bottom">
+                        <label>
+                            <input type="checkbox" name="Remember Me" />
+                            Remember Me
+                        </label>
+                        <a href="#"> Forgot Password?</a>
+                    </div>
+
+                    <!-- login and sign up buttons -->
+                    <button type="submit">Login</button>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+
+
+            <div class="login-links">
+                <p>Or login with</p>
+                <!-- social links here -->
+                <a href="">Facebook</a>
+                <a href="">Linkedin</a>
+                <a href="">Google</a>
+            </div>
+        </section>
+        <!-- aside semantic for the illustration position on the right side -->
+        <aside class="visual-panel">
+            <img src="./images/illustration.png">
+        </aside>
+    </main>
 
 </body>
 
