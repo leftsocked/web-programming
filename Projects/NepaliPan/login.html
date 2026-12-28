@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login · Nepaliपन</title>
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Shared navigation is inserted by core.js. -->
+    <header id="site-header"></header>
+    <dialog id="navigation"></dialog>
+    <main id="main" class="frame inner">
+      <div class="form-wrap">
+        <p class="eyebrow">Demonstration account</p>
+        <h1 id="auth-title">Login</h1>
+        <p>This is a temporary demo session. Do not use a real password.</p>
+        <!-- The account form switches between demo login and registration. -->
+        <form id="auth-form">
+          <div id="register-fields" hidden>
+            <label>Full name<input name="fullname" data-register autocomplete="name" /></label>
+          </div>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label
+          ><label
+            >Password<input
+              type="password"
+              name="password"
+              required
+              minlength="6"
+              autocomplete="off"
+          /></label>
+          <div id="confirm-field">
+            <label id="confirm-label" hidden
+              >Confirm password<input
+                name="confirm"
+                type="password"
+                data-register
+                autocomplete="off"
+            /></label>
+          </div>
+          <button class="primary">Login</button>
+        </form>
+        <button id="auth-switch" class="text-link" type="button">Create account</button>
+      </div>
+    </main>
+    <!-- Shared footer links are inserted by core.js. -->
+    <footer id="site-footer"></footer>
+    <!-- Short interaction messages appear here. -->
+    <div id="notice" role="status" hidden></div>
+    <!-- Load jQuery first, shared helpers next, and the page startup script last. -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/pages.js"></script>
+    <script src="assets/js/commerce.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

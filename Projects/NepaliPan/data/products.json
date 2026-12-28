@@ -1,0 +1,204 @@
+{
+  "categories": [
+    {
+      "name": "Clothing & Textiles",
+      "id": "textiles",
+      "description": "Shawls, woven cloth and everyday layers.",
+      "image": "assets/images/topi.jpg"
+    },
+    {
+      "name": "Accessories",
+      "id": "accessories",
+      "description": "Jewellery, bags and personal details.",
+      "image": "assets/images/photo-jewellery.jpg"
+    },
+    {
+      "name": "Arts & Crafts",
+      "id": "crafts",
+      "description": "Painting, woodwork and objects in clay.",
+      "image": "assets/images/photo-painting.jpg"
+    },
+    {
+      "name": "Home & Living",
+      "id": "home",
+      "description": "Considered objects for the home.",
+      "image": "assets/images/photo-pots.jpg"
+    },
+    {
+      "name": "Paper & Stationery",
+      "id": "paper",
+      "description": "Journals, cards and paper goods.",
+      "image": "assets/images/paper-making.jpg"
+    },
+    {
+      "name": "Gifts & Collectibles",
+      "id": "gifts",
+      "description": "Small collections to give and keep.",
+      "image": "assets/images/photo-craft.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "13",
+      "name": "Dhaka Topi",
+      "category": "textiles",
+      "region": "Nepal",
+      "price": 1800,
+      "description": "A patterned Dhaka topi.",
+      "image": "assets/images/topi.jpg",
+      "images": ["assets/images/topi.jpg", "assets/images/topi-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": true,
+      "new": true
+    },
+    {
+      "id": "1",
+      "name": "Pashmina Shawl",
+      "category": "textiles",
+      "region": "Himalayan",
+      "price": 2400,
+      "description": "A close-up study of a pashmina shawl from Nepal.",
+      "image": "assets/images/photo-shawl.jpg",
+      "images": ["assets/images/photo-shawl.jpg", "assets/images/photo-shawl-detail.jpg"],
+      "options": {
+        "Size": ["Small", "Medium", "Large"]
+      },
+      "specifications": {
+        "Craft association": "Himalayan"
+      },
+      "featured": true,
+      "new": false
+    },
+    {
+      "id": "3",
+      "name": "Mithila Painting",
+      "category": "crafts",
+      "region": "Terai",
+      "price": 3200,
+      "description": "A Mithila wall painting depicting a festival scene.",
+      "image": "assets/images/photo-painting.jpg",
+      "images": ["assets/images/photo-painting.jpg", "assets/images/photo-painting-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Craft association": "Terai"
+      },
+      "featured": true,
+      "new": false
+    },
+    {
+      "id": "4",
+      "name": "Doko Basket",
+      "category": "home",
+      "region": "Hill",
+      "price": 2750,
+      "description": "A conical bamboo basket, known in Nepal as a doko.",
+      "image": "assets/images/photo-basket.jpg",
+      "images": ["assets/images/photo-basket.jpg", "assets/images/photo-basket-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Craft association": "Hill"
+      },
+      "featured": true,
+      "new": false
+    },
+    {
+      "id": "6",
+      "name": "Nepali Jewellery",
+      "category": "accessories",
+      "region": "Nepal",
+      "price": 1450,
+      "description": "Vintage jewellery from Nepal.",
+      "image": "assets/images/photo-jewellery.jpg",
+      "images": ["assets/images/photo-jewellery.jpg", "assets/images/photo-jewellery-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": true,
+      "new": true
+    },
+    {
+      "id": "7",
+      "name": "Clay Pots",
+      "category": "home",
+      "region": "Nepal",
+      "price": 850,
+      "description": "A collection of clay pots in warm terracotta tones.",
+      "image": "assets/images/photo-pots.jpg",
+      "images": ["assets/images/photo-pots.jpg", "assets/images/photo-pots-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": false,
+      "new": true
+    },
+    {
+      "id": "9",
+      "name": "Carved Wood Detail",
+      "category": "crafts",
+      "region": "Nepal",
+      "price": 2100,
+      "description": "A detail of carved wood craft in Nepal.",
+      "image": "assets/images/photo-wood.jpg",
+      "images": ["assets/images/photo-wood.jpg", "assets/images/photo-wood-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": false,
+      "new": false
+    },
+    {
+      "id": "10",
+      "name": "Bala Jewellery",
+      "category": "accessories",
+      "region": "Nepal",
+      "price": 1250,
+      "description": "Vintage bala jewellery from Nepal.",
+      "image": "assets/images/photo-bala.jpg",
+      "images": ["assets/images/photo-bala.jpg", "assets/images/photo-bala-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": false,
+      "new": true
+    },
+    {
+      "id": "12",
+      "name": "Nepali Handcraft Collection",
+      "category": "gifts",
+      "region": "Nepal",
+      "price": 4200,
+      "description": "A collection of photographed Nepali craft objects.",
+      "image": "assets/images/photo-craft.jpg",
+      "images": ["assets/images/photo-craft.jpg", "assets/images/photo-craft-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Photo location": "Nepal"
+      },
+      "featured": false,
+      "new": false
+    },
+    {
+      "id": "14",
+      "name": "Lokta Paper Packaging",
+      "category": "paper",
+      "region": "Hill",
+      "price": 1100,
+      "description": "Packaging made with lokta paper.",
+      "image": "assets/images/packaging.png",
+      "images": ["assets/images/packaging.png", "assets/images/packaging-detail.jpg"],
+      "options": {},
+      "specifications": {
+        "Craft association": "Hill"
+      },
+      "featured": true,
+      "new": true
+    }
+  ]
+}

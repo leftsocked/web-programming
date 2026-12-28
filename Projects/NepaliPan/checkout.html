@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · Nepaliपन</title>
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body data-page="checkout">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Shared navigation is inserted by core.js. -->
+    <header id="site-header"></header>
+    <dialog id="navigation"></dialog>
+    <main id="main" class="frame inner">
+        <p class="eyebrow">Demonstration checkout</p>
+        <h1>Checkout</h1>
+        <p>No real order or payment will be made. Use sample details.</p>
+        <p class="catalog-status">Loading…</p>
+        <div id="page-content">
+            <div class="checkout-grid">
+                <!-- Shipping fields and the demo payment choice. -->
+                <form id="checkout-form">
+                    <h2>Shipping details</h2>
+                    <label>Full name<input required name="name" /></label><label>Email<input required type="email"
+                            name="email" /></label><label>Phone number<input required type="tel"
+                            name="phone" /></label><label>Address<input required
+                            name="address" /></label><label>City<input required
+                            name="city" /></label><label>Country<input required name="country" /></label><label>Postal
+                        code<input required name="postal" /></label>
+                    <fieldset>
+                        <legend>Payment method</legend>
+                        <label class="radio"><input type="radio" name="payment" value="Cash on Delivery" checked /> Cash
+                            on
+                            Delivery</label><label class="radio"><input type="radio" name="payment"
+                                value="Card Payment (Demo)" /> Card Payment
+                            (Demo)</label>
+                        <p>No card details are collected.</p>
+                    </fieldset>
+                    <button class="primary">Confirm demo order</button>
+                </form>
+                <aside>
+                    <h2>Order summary</h2>
+                    <div id="order-summary"></div>
+                    <p>Payment · <span id="payment-label">Cash on Delivery</span></p>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <!-- Shared footer links are inserted by core.js. -->
+    <footer id="site-footer"></footer>
+    <!-- Short interaction messages appear here. -->
+    <div id="notice" role="status" hidden></div>
+    <!-- Load jQuery first, shared helpers next, and the page startup script last. -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/pages.js"></script>
+    <script src="assets/js/commerce.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

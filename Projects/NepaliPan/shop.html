@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore Nepal · Nepaliपन</title>
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="shop">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Shared navigation is inserted by core.js. -->
+    <header id="site-header"></header>
+    <dialog id="navigation"></dialog>
+    <main id="main" class="frame inner">
+      <p class="eyebrow">The collection</p>
+      <h1>Explore Nepal</h1>
+      <p class="lead">Explore textiles, crafts and objects from the collection.</p>
+      <!-- Search and filter controls update the catalogue grid. -->
+      <form id="shop-filters" class="filters">
+        <label>Search<input id="search" type="search" placeholder="Search products" /></label>
+        <details>
+          <summary>Filters</summary>
+          <div class="filter-options">
+            <label
+              >Category<select id="category-filter">
+                <option value="">All categories</option>
+              </select></label
+            ><label
+              >Region<select id="region-filter">
+                <option value="">All regions</option>
+              </select></label
+            ><label
+              >Collection<select id="edition">
+                <option value="">All products</option>
+                <option value="featured">Featured</option>
+                <option value="new">New arrivals</option>
+              </select></label
+            ><button id="reset-filters" type="button" class="secondary">Reset</button>
+          </div>
+        </details>
+        <label
+          >Sort<select id="sort">
+            <option value="">Recommended</option>
+            <option value="low">Price low to high</option>
+            <option value="high">Price high to low</option>
+          </select></label
+        >
+      </form>
+      <p id="result-count" role="status" class="eyebrow"></p>
+      <p class="catalog-status">Loading products…</p>
+      <div id="shop-grid" class="product-grid"></div>
+    </main>
+    <!-- Shared footer links are inserted by core.js. -->
+    <footer id="site-footer"></footer>
+    <!-- Short interaction messages appear here. -->
+    <div id="notice" role="status" hidden></div>
+    <!-- Load jQuery first, shared helpers next, and the page startup script last. -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/pages.js"></script>
+    <script src="assets/js/commerce.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

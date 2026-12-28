@@ -1,0 +1,1428 @@
+/* Shared design tokens. Change these values to adjust colors and fonts throughout the site. */
+:root {
+  --cream: #f2e8d5;
+  --paper: #f8f4ec;
+  --ink: #35251f;
+  --maroon: #6b2027;
+  --gold: #b69452;
+  --terra: #a85d43;
+  --navy: #101b2d;
+  --line: #d5c9b7;
+  --body: 'DM Sans', 'Noto Serif Devanagari', sans-serif;
+  --display: 'Libre Baskerville', 'Noto Serif Devanagari', Georgia, serif;
+}
+/* Include padding and borders in element width calculations. */
+* {
+  box-sizing: border-box;
+}
+/* Set page scrolling behavior and account for the sticky header in later rules. */
+html {
+  scroll-behavior: smooth;
+}
+/* Set the shared background, default text color and body font. */
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--navy) url('../../background_pattern.jpeg') center top / 1100px auto repeat;
+  font: 400 16px/1.55 var(--body);
+}
+/* Ensure the HTML hidden attribute takes precedence over component display rules. */
+[hidden] {
+  display: none !important;
+}
+/* Use the surrounding text color for links by default. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+h1 {
+  font-size: clamp(2.8rem, 5.2vw, 5.8rem);
+}
+h2 {
+  font-size: clamp(2.1rem, 3.5vw, 4rem);
+}
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+p + p {
+  margin-top: 1em;
+}
+/* Show a visible focus outline for keyboard navigation. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 4px;
+}
+/* Keep the skip link out of view until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 10px;
+  background: var(--paper);
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+/* Style the shared header; later rules make it sticky. */
+#site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+/* Align the wordmark and shopping controls within the header. */
+.header-inner {
+  width: min(85%, 1440px);
+  margin: auto;
+  padding: 17px 3.4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+}
+/* Set the brand wordmark typography. */
+.wordmark {
+  font-family: var(--body);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  line-height: 1.1;
+}
+/* Arrange the cart and menu controls together. */
+.header-actions,
+.cart-link,
+/* Arrange the hero links and button. */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.cart-link {
+  gap: 7px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+.cart-link svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Draw the three-line navigation control. */
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+}
+/* Configure the compact navigation dialog; later rules refine its popup placement. */
+dialog#navigation {
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: var(--navy) url('../../background_pattern.jpeg') center / 1100px;
+  color: var(--cream);
+  padding: clamp(24px, 7vw, 100px);
+}
+#navigation::backdrop {
+  background: var(--navy);
+}
+#navigation nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: auto;
+  width: min(100%, 1000px);
+}
+#navigation nav a {
+  font: 400 clamp(2.2rem, 6vw, 5.7rem)/1.13 var(--display);
+  letter-spacing: -0.05em;
+  transition: color 0.2s;
+}
+#navigation nav a:hover {
+  color: var(--gold);
+}
+.menu-close {
+  position: absolute;
+  top: 24px;
+  right: 5%;
+  border: 1px solid var(--gold);
+  background: var(--navy);
+  color: var(--cream);
+  padding: 9px 17px;
+}
+/* Center the main content and keep the patterned surround visible. */
+.frame {
+  width: min(85%, 1440px);
+  margin: clamp(24px, 3.6vw, 60px) auto 0;
+  background: var(--paper);
+}
+/* Apply responsive spacing to editorial sections. */
+.section-pad {
+  padding: clamp(32px, 5.2vw, 90px) clamp(24px, 3.4vw, 64px);
+}
+/* Lay out the hero copy and photograph in two columns. */
+.hero {
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+  align-items: center;
+  gap: clamp(24px, 3vw, 58px);
+  min-height: clamp(440px, 43vw, 710px);
+  background: var(--paper);
+}
+/* Set the hero headline size and color. */
+.hero-copy h1 {
+  color: var(--maroon);
+  font-size: clamp(2.45rem, 4.35vw, 5.3rem);
+  margin: 0 0 23px;
+}
+/* Style small uppercase section labels. */
+.eyebrow {
+  font: 700 0.72rem/1.4 var(--body);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+.dash {
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.lead {
+  font-size: clamp(1.02rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 40ch;
+  color: #55473e;
+}
+.hero-actions {
+  margin-top: 28px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+/* Share button sizing and alignment between primary and secondary actions. */
+.primary,
+.secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1px solid var(--maroon);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.primary {
+  color: var(--paper);
+  background: var(--maroon);
+}
+.primary:hover {
+  background: #48151c;
+}
+.secondary {
+  color: var(--maroon);
+  background: transparent;
+}
+.secondary:hover {
+  background: var(--cream);
+}
+/* Add an underline to text links. */
+.text-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--maroon);
+}
+/* Position the inset photograph over the main hero image. */
+.hero-art {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 23px;
+}
+/* Crop the hero photograph to its display area. */
+.hero-photo {
+  width: 100%;
+  height: clamp(300px, 32.5vw, 560px);
+  object-fit: cover;
+  object-position: 48% center;
+}
+/* Frame the smaller overlapping image. */
+.hero-inset {
+  position: absolute;
+  right: -2%;
+  bottom: 19px;
+  width: 30%;
+  aspect-ratio: 1.2;
+  border: 6px solid var(--paper);
+  overflow: hidden;
+  box-shadow: 0 4px 12px #35251f24;
+}
+.hero-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+figcaption {
+  margin-top: 11px;
+  color: #67574b;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.hero-art figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.category-section,
+.featured,
+.regions {
+  border-top: 1px solid var(--line);
+}
+.category-section {
+  background: var(--cream);
+}
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.section-heading h2,
+.center-heading h2 {
+  margin-top: 8px;
+}
+.section-heading > p {
+  max-width: 35ch;
+  color: #655348;
+}
+/* Arrange category cards in a responsive grid. */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+/* Crop category images and animate their hover transform. */
+.category-card img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.card-heading .text-link {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.category-card p,
+.region-card p {
+  color: #655348;
+  font-size: 0.92rem;
+}
+/* Arrange catalogue cards into columns. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
+}
+/* Clip the product photograph and position the wishlist control. */
+.product-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+.product-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1.13;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.product-image a:hover img {
+  transform: scale(1.035);
+}
+/* Keep the wishlist button a consistent size. */
+.heart {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--paper);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--maroon);
+}
+.product-meta {
+  font-size: 0.75rem;
+  color: #69594e;
+  margin-top: 11px;
+}
+.product-card h3 {
+  margin: 3px 0;
+  font-size: 1.12rem;
+}
+.product-card strong {
+  font-size: 0.95rem;
+}
+/* Place the story photograph beside its text. */
+.story-section {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 90px);
+  background: var(--cream);
+}
+.story-section img {
+  width: 100%;
+  aspect-ratio: 1.22;
+  object-fit: cover;
+}
+.story-section h2 {
+  color: var(--maroon);
+  margin: 12px 0 20px;
+}
+.story-section .secondary,
+.story-section .primary {
+  margin-top: 20px;
+}
+.center-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.center-heading > p:last-child {
+  margin-top: 10px;
+}
+/* Arrange the regional cards in a grid. */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.region-card {
+  border-top: 3px solid var(--gold);
+  background: var(--cream);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.region-card .text-link {
+  margin-top: auto;
+}
+.region-number {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--maroon);
+}
+.brand-statement {
+  background: var(--navy) url('../../background_pattern.jpeg') center / 900px;
+  color: var(--cream);
+  text-align: center;
+  padding: clamp(50px, 8vw, 130px) 20px;
+}
+.brand-statement .eyebrow {
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+/* Set the footer background and spacing; page-specific rules appear below. */
+#site-footer {
+  width: min(85%, 1440px);
+  margin: auto;
+  background: var(--cream);
+  position: relative;
+}
+/* Lay out the footer information in columns. */
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1.15fr 1fr 1fr;
+  gap: 24px;
+  padding: clamp(30px, 5vw, 80px) clamp(24px, 3.4vw, 64px);
+}
+.footer-content h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--maroon);
+}
+.footer-content a:not(.wordmark) {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 7px;
+}
+.footer-content a:hover,
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+.footer-brand p {
+  max-width: 34ch;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  margin: 0 clamp(24px, 3.4vw, 64px);
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+body::after {
+  content: '';
+  display: block;
+  height: clamp(120px, 24vw, 420px);
+  background: url('../../background_bottom_footer.jpeg') center bottom / cover no-repeat;
+}
+.inner {
+  padding: clamp(28px, 5vw, 80px) clamp(24px, 3.4vw, 64px);
+  min-height: 45vh;
+}
+.inner > h1 {
+  color: var(--maroon);
+  margin: 8px 0 18px;
+}
+.inner > .lead {
+  margin-bottom: 24px;
+}
+/* Arrange the catalogue search, filters and sorting controls. */
+.filters {
+  margin: 28px 0 20px;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.filters > label:first-child {
+  flex: 1;
+  min-width: 180px;
+}
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+input:not([type='radio']),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b5a797;
+  background: #fffaf2;
+  color: var(--ink);
+  padding: 9px 11px;
+  border-radius: 0;
+  margin-top: 5px;
+}
+.filters details {
+  position: relative;
+}
+summary {
+  font-weight: 700;
+  padding: 10px 0;
+}
+/* Position the expandable catalogue filter panel. */
+.filter-options {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+#result-count {
+  margin: 12px 0 20px;
+}
+/* Lay out the product breadcrumb, gallery and details. */
+.product-layout {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1.25fr) minmax(230px, 0.9fr);
+  gap: clamp(16px, 2.5vw, 40px);
+  align-items: start;
+}
+/* Style the product navigation rail. */
+.breadcrumb {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.8rem;
+}
+.breadcrumb > * {
+  padding: 10px 0 10px 12px;
+  border-left: 1px solid var(--line);
+}
+.breadcrumb [aria-current] {
+  color: var(--maroon);
+  font-weight: 700;
+  border-color: var(--maroon);
+}
+.gallery > img {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.thumbs button {
+  border: 1px solid var(--line);
+  padding: 3px;
+  background: none;
+}
+.thumbs img {
+  width: 52px;
+}
+.product-info h1 {
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  color: var(--maroon);
+  margin: 10px 0;
+}
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 12px 0;
+}
+form label {
+  margin-bottom: 14px;
+}
+.product-info form {
+  margin: 20px 0 10px;
+}
+.product-info details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 8px;
+}
+.demo-note,
+.catalog-status {
+  font-size: 0.85rem;
+  color: #69594e;
+  margin-top: 16px;
+}
+.catalog-status:empty {
+  display: none;
+}
+/* Constrain form content to a comfortable reading width. */
+.form-wrap {
+  max-width: 540px;
+  margin: auto;
+}
+.form-wrap h1 {
+  margin: 8px 0 14px;
+  color: var(--maroon);
+}
+.form-wrap form {
+  margin-top: 22px;
+}
+.form-wrap .text-link {
+  margin-top: 18px;
+}
+.cart-row {
+  display: grid;
+  grid-template-columns: 95px 1fr minmax(75px, 110px) auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.cart-row img {
+  width: 95px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.cart-row input {
+  max-width: 80px;
+}
+.summary {
+  margin: 24px 0 0 auto;
+  max-width: 360px;
+}
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.summary .primary {
+  margin: 16px 8px 12px 0;
+}
+/* Place shipping and the order summary beside each other. */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 70px);
+  margin-top: 24px;
+}
+.checkout-grid h2 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+.checkout-grid aside {
+  background: var(--cream);
+  padding: 20px;
+  align-self: start;
+}
+.checkout-grid .cart-row {
+  grid-template-columns: 60px 1fr auto;
+  gap: 8px;
+}
+.checkout-grid .cart-row img {
+  width: 60px;
+}
+fieldset {
+  border: 1px solid var(--line);
+  margin: 18px 0;
+}
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+.empty,
+.confirmation {
+  padding: 32px 0;
+}
+.empty p,
+.empty .primary,
+.confirmation > * {
+  margin-top: 14px;
+}
+#notice {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 12px 20px;
+  box-shadow: 0 4px 20px #0003;
+}
+@media (max-width: 900px) {
+  .frame,
+  #site-footer,
+  .header-inner {
+    width: 92%;
+  }
+  .hero {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.2rem, 4.7vw, 3.8rem);
+  }
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .product-layout {
+    grid-template-columns: 80px minmax(0, 1fr) minmax(190px, 0.8fr);
+  }
+}
+@media (max-width: 650px) {
+  .frame,
+  #site-footer,
+  .header-inner {
+    width: 100%;
+  }
+  .frame {
+    margin-top: 16px;
+  }
+  .header-inner {
+    padding: 12px 18px;
+    min-height: 62px;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .section-pad,
+  .inner {
+    padding: 30px 20px;
+  }
+  .hero,
+  .story-section,
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    gap: 24px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    margin: 12px 0;
+  }
+  .hero-actions {
+    margin-top: 18px;
+  }
+  .hero-photo {
+    height: auto;
+    aspect-ratio: 1.35;
+  }
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .category-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .card-heading {
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .card-heading h3,
+  .product-card h3 {
+    font-size: 1rem;
+  }
+  .category-card p {
+    font-size: 0.8rem;
+  }
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-content {
+    gap: 22px;
+    padding: 30px 20px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-bottom {
+    margin: 0 20px;
+  }
+  .product-layout {
+    grid-template-columns: 1fr;
+  }
+  .breadcrumb {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .breadcrumb > * {
+    border: 0;
+    padding: 4px;
+  }
+  .breadcrumb > * + *::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--gold);
+  }
+  .gallery > img {
+    aspect-ratio: 1.25;
+  }
+  .cart-row {
+    grid-template-columns: 60px 1fr auto;
+    gap: 8px;
+  }
+  .cart-row img {
+    width: 60px;
+  }
+  .cart-row > strong {
+    grid-column: 2 / -1;
+  }
+  .filters {
+    align-items: stretch;
+  }
+  .filters > label:first-child {
+    flex-basis: 100%;
+  }
+}
+/* Reduce transitions and animations when requested by the visitor. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.region-image {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.region-card {
+  padding: 0 0 20px;
+  gap: 10px;
+}
+.region-card > :not(img) {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.region-number {
+  margin-top: 6px;
+}
+.wish-action {
+  align-self: end;
+}
+.footer-brand .wordmark {
+  font-size: clamp(2.5rem, 5vw, 5.2rem);
+}
+.wishlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wish-action {
+  align-self: flex-start;
+}
+.credits-list {
+  padding-left: 20px;
+  max-width: 850px;
+}
+.credits-list li {
+  margin: 12px 0;
+}
+.credits-list a {
+  color: var(--maroon);
+  text-decoration: underline;
+}
+@media (min-width: 901px) {
+  .hero-copy h1 {
+    font-size: clamp(2.7rem, 3.8vw, 5rem);
+  }
+}
+
+/* Framed statement and landscape footer follow the desktop wireframe. */
+.brand-statement {
+  background: #292a29;
+  color: #f2eee7;
+  padding: clamp(48px, 7vw, 110px) 24px;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+}
+#site-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 clamp(110px, 17vw, 280px);
+  background: var(--navy) url('../../background_bottom_footer.jpeg') center bottom / cover no-repeat;
+}
+#site-footer .footer-content,
+#site-footer .footer-bottom {
+  width: min(85%, 1440px);
+  margin: 0 auto;
+  background: var(--cream);
+}
+#site-footer .footer-bottom {
+  border-top: 1px solid var(--line);
+  padding: 18px clamp(24px, 3.4vw, 64px);
+}
+body::after {
+  display: none;
+}
+@media (max-width: 900px) {
+  #site-footer .footer-content,
+  #site-footer .footer-bottom {
+    width: 92%;
+  }
+}
+@media (max-width: 650px) {
+  #site-footer .footer-content,
+  #site-footer .footer-bottom {
+    width: 100%;
+  }
+  #site-footer .footer-bottom {
+    padding: 18px 20px;
+  }
+}
+
+/* Three-line menu, with a gentle hover and open transition. */
+.menu-toggle {
+  color: var(--maroon);
+  gap: 5px;
+}
+.menu-toggle span {
+  height: 2px;
+  width: 100%;
+  transition:
+    transform 0.22s ease,
+    opacity 0.18s ease;
+  transform-origin: center;
+}
+.menu-toggle:hover span:first-child {
+  transform: translateX(3px);
+}
+.menu-toggle:hover span:last-child {
+  transform: translateX(-3px);
+}
+.menu-toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+.menu-close {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.menu-close:hover {
+  background: var(--maroon);
+  color: var(--paper);
+}
+/* Compact navigation popup */
+dialog#navigation {
+  position: fixed;
+  inset: auto;
+  width: min(280px, calc(100vw - 24px));
+  height: auto;
+  max-height: calc(100dvh - 90px);
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 35px #35251f30;
+}
+#navigation::backdrop {
+  background: transparent;
+}
+#navigation nav {
+  width: 100%;
+  gap: 0;
+  margin: 0;
+}
+#navigation nav a {
+  width: 100%;
+  padding: 10px 12px;
+  font: 600 1rem/1.4 var(--body);
+  letter-spacing: 0;
+  border-radius: 2px;
+}
+#navigation nav a:hover,
+#navigation nav a:focus-visible {
+  background: var(--cream);
+  color: var(--maroon);
+}
+.menu-close {
+  position: static;
+  display: block;
+  margin: 0 0 6px auto;
+  padding: 5px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--maroon);
+  font-size: 0.85rem;
+}
+/* Animate the popup when it opens. */
+#navigation[open] {
+  animation: popup-in 0.18s ease both;
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Artwork above the full-width footer */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#site-footer {
+  margin-top: auto;
+  width: 100%;
+  padding: 0;
+  background: var(--cream);
+}
+/* Use a decorative background layer for the homepage landscape. */
+#site-footer::before {
+  content: '';
+  display: block;
+  height: clamp(160px, 27vw, 420px);
+  background: var(--navy) url('../../background_bottom_footer.jpeg') center bottom / cover no-repeat;
+}
+#site-footer .footer-content {
+  width: 100%;
+  max-width: none;
+  padding: clamp(30px, 5vw, 80px) max(7.5vw, calc((100vw - 1440px) / 2 + 32px));
+}
+.footer-content small {
+  color: #69594e;
+}
+.footer-content a:not(.wordmark) {
+  width: fit-content;
+}
+
+/* Align catalogue controls along a shared baseline */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(155px, 210px);
+  align-items: end;
+  gap: 16px;
+}
+.filters > label:first-child {
+  min-width: 0;
+}
+.filters details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid #b5a797;
+  color: var(--maroon);
+  list-style: none;
+}
+.filters details summary::-webkit-details-marker {
+  display: none;
+}
+.filters details summary::after {
+  content: '⌄';
+  transition: transform 0.2s;
+}
+.filters details[open] summary::after {
+  transform: rotate(180deg);
+}
+.filter-options {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 235px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px #35251f20;
+}
+
+.inner > .story-section {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 48px);
+  gap: clamp(24px, 4vw, 64px);
+}
+.inner > .story-section > img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+.inner > .story-section h2 {
+  margin-top: 0;
+}
+.form-wrap #social {
+  margin-top: clamp(36px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+#social h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-bottom: 10px;
+}
+#contact-status:empty {
+  display: none;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+a:not(.primary):not(.secondary):hover {
+  color: var(--maroon);
+}
+.text-link {
+  position: relative;
+  text-decoration: none;
+}
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.text-link:hover::after {
+  transform: scaleX(0.65);
+}
+.footer-content a:not(.wordmark):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  #site-footer .footer-content {
+    padding: 32px 4%;
+  }
+}
+@media (max-width: 650px) {
+  .filters {
+    grid-template-columns: 1fr minmax(0, 1fr);
+    gap: 12px;
+  }
+  .filters > label:first-child {
+    grid-column: 1 / -1;
+  }
+  .filter-options {
+    left: 0;
+    right: auto;
+    width: min(235px, 85vw);
+  }
+  .inner > .story-section {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+  #site-footer .footer-content {
+    padding: 30px 20px;
+  }
+}
+.filters > label {
+  margin-bottom: 0;
+}
+
+/* Persistent navigation and full-width landscape footer */
+html {
+  scroll-padding-top: 90px;
+}
+body {
+  background: var(--navy) url('../../assets/images/long-scroll-background.jpeg') center top / 756px
+    auto repeat;
+}
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+#site-footer {
+  background: #151c24;
+  color: var(--paper);
+}
+#site-footer::before {
+  height: auto;
+  min-height: 150px;
+  aspect-ratio: 1493 / 640;
+  background: #173555 url('../images/footer-landscape.jpeg') center bottom / cover no-repeat;
+}
+#site-footer .footer-content {
+  padding: clamp(36px, 5.5vw, 90px) max(7.5vw, calc((100vw - 1440px) / 2 + 32px));
+  border-top: 1px solid #ffffff18;
+}
+#site-footer .footer-content h3 {
+  color: var(--cream);
+}
+#site-footer .footer-brand p {
+  color: #d9d5cd;
+}
+#site-footer .footer-content a:hover {
+  color: var(--gold);
+}
+@media (max-width: 900px) {
+  #site-footer .footer-content {
+    padding: 32px 4%;
+  }
+}
+@media (max-width: 650px) {
+  #site-footer .footer-content {
+    padding: 30px 20px;
+  }
+}
+#site-footer .footer-content {
+  background: transparent;
+}
+
+/* Restore the original scroll pattern and blend it into the landscape sky. */
+body {
+  background: var(--navy) url('../../background_pattern.jpeg') center top / 1100px auto repeat;
+}
+#site-footer {
+  background: transparent;
+}
+#site-footer::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%);
+}
+#site-footer .footer-content {
+  background: #151c24;
+}
+
+/* Inner pages flow directly from their content into the footer. */
+body:not([data-page='home']) #site-footer::before {
+  display: none;
+}
+
+/* A small patterned break separates inner-page content from the footer. */
+body:not([data-page='home']) > main.frame {
+  margin-bottom: clamp(24px, 3vw, 48px);
+}
+
+/* Fine paper grain on the cream surfaces. The navy artwork remains unchanged. */
+#site-header,
+.frame,
+.hero,
+.category-section,
+.story-section,
+.inner,
+#site-footer .footer-content,
+#site-footer .footer-bottom {
+  background-image: url('../images/paper-grain.svg');
+  background-repeat: repeat;
+}
+#site-header,
+.hero,
+.frame,
+.inner {
+  background-color: var(--paper);
+}
+.category-section,
+.story-section {
+  background-color: var(--cream);
+}
+#site-footer .footer-content {
+  background-color: #151c24;
+  background-image: linear-gradient(#151c24e8, #151c24e8), url('../images/paper-grain.svg');
+}
+
+/* Keep scrolling and text static. The regional cards use the original grid. */
+html {
+  scroll-behavior: auto;
+}
+.heart {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+/* Keep the same heart outline and size in both wishlist states. */
+.heart svg,
+.wishlist-heart {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+[aria-pressed='true'] > .wishlist-heart,
+.heart[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/* Collection images open their category and zoom within the image frame. */
+/* Clip the image zoom inside the clickable category photograph. */
+.category-image-link {
+  display: block;
+  overflow: hidden;
+}
+.category-image-link:hover img,
+.category-image-link:focus-visible img {
+  transform: scale(1.045);
+}
+.secondary:hover,
+.secondary:focus-visible {
+  background: #49151b;
+  border-color: #49151b;
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-image-link:hover img,
+  .category-image-link:focus-visible img {
+    transform: none;
+  }
+}
