@@ -1,0 +1,186 @@
+* {
+    box-sizing: border-box;
+}
+
+/* declare a var. inside this selector, then ref. it anywhere else
+    using var() */
+:root {
+    --primary-dark: #14213D;
+    --accent-orange: #FCA311;
+    --neutral-light: #fefae0;
+    --white: #FFFFFF;
+    --black: #000000;
+}
+
+body {
+    margin: 0px;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.5;
+    background-color: var(--neutral-light);
+    color:var(--black);
+}
+
+
+/* headings */
+
+h1 {
+    font-size: 50px ;
+}
+
+h2 {
+    font-size: 30px;
+    color: var(--primary-dark)
+}
+
+h3 {
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+/* header and nav */
+
+.head-nav {
+    background-color: var(--primary-dark);
+}
+
+header {
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--white);
+    padding: 10px 0px;   
+}
+
+nav a:hover {
+    color: var(--accent-orange);
+
+}
+
+/* sections */
+
+section {
+    background-color: var(--white);
+    border:1px solid var(--primary-dark);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0px;
+}
+
+/* main sec */
+
+main {
+    max-width:85%;
+    margin: 0 auto;
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover; /* matters if src photo isn't square */
+    
+}
+
+.green-code-link:hover {
+    
+    color: var(--accent-orange);
+}
+
+/* interests */
+
+#interests-wrapper {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px;
+}
+
+#hobbies, #goals {
+    flex: 1 1 250px;
+}
+
+/* table */
+
+table {
+    width: 100%; /* makes the table fill the width of its card */
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--neutral-light);
+    padding: 5px;
+    text-align: left;
+
+}
+
+th {
+    background-color: var(--primary-dark);
+    color: var(--white);
+}
+
+/* Form fields */
+
+#contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.contact form fieldset {
+    margin: 0;
+}
+
+.text-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--primary-dark);
+    border-radius: 6px;
+}
+
+.text-input:focus {
+    border: var(--accent-orange);
+    outline: 1px solid var(--accent-orange);
+}
+
+button {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    align-self: flex-start;
+}
+
+button:hover {
+    background-color: var(--accent-orange);
+}
+
+/* footer */
+
+footer {
+    background-color: var(--white);
+    margin-top: 20px;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: var(--primary-dark);
+}
+
+footer a:hover {
+    color: var(--accent-orange);
+}
